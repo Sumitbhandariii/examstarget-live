@@ -5,7 +5,7 @@ export class Room {
     this.id = quizId; this.env = env;
     this.now = deps.now || (() => Date.now());
     this.fetch = deps.fetch || ((...a) => fetch(...a));
-    this.st = deps.setTimeout || setTimeout; this.ct = deps.clearTimeout || clearTimeout;
+    this.st = deps.setTimeout || ((...a) => setTimeout(...a)); this.ct = deps.clearTimeout || ((...a) => clearTimeout(...a));
     this.revealMs = deps.reveal ?? 6000;
     this.conns = new Set(); this.ans = []; this.timer = null; this.loadP = null;
     this.persisted = new Set(); this.pending = []; this.sent = { idx: -1, phase: "" };
